@@ -9,7 +9,7 @@ const W = [
   { id: "arches", name: "Arches", size: "small", desc: "Five providers as ring gauges.", src: "assets/widget-arches-2x.webp", alt: "Small Arches widget showing five providers as ring gauges, with sample data", wide: false },
   { id: "bars", name: "Bars", size: "medium", desc: "Five providers as cell meters.", src: "assets/widget-bars-2x.webp", alt: "Medium Bars widget showing five providers as cell meters, with sample data", wide: true },
 ];
-const APPS = 12;
+const APPS = [["claude","#D97757"],["openai","#8E7CFF"],["Grok_Logomark_Dark","#141414"],["openrouter","#4335C9"]];
 const spring = reduced ? { duration: 0 } : { type: "spring" as const, stiffness: 240, damping: 30 };
 
 export default function Widgets() {
@@ -64,12 +64,11 @@ export default function Widgets() {
                     showTooltip={false}
                   />
                 </motion.div>
-                {Array.from({ length: APPS }, (_, k) => (
-                  <motion.span key={k} layout transition={spring} className="app"><i /></motion.span>
+                {APPS.map(([n, c]) => (
+                  <motion.span key={n} layout transition={spring} className="app"><i><b style={{ background: c, ["--src" as string]: `url(/assets/logos/${n}.svg)` }} /></i></motion.span>
                 ))}
               </div>
             </LayoutGroup>
-            <div className="dock"><i /><i /><i /><i /></div>
           </div>
           <Iphone className="pointer-events-none" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
         </div>

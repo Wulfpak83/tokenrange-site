@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Counter from "@/components/Counter";
@@ -24,8 +24,6 @@ const fmt = (s: number) => {
 
 export default function HeroCard({ root }: { root: HTMLElement }) {
   const [st, setSt] = useState({ v: 38, refill: false, secs: 2472, fresh: false });
-  const tipRef = useRef<HTMLDivElement>(null);
-  const [tip, setTip] = useState(false);
 
   useEffect(() => {
     if (reduced) return;
@@ -45,7 +43,6 @@ export default function HeroCard({ root }: { root: HTMLElement }) {
       const done = t > DRAIN0 + DRAIN + HOLD + WAVE;
       const secs = done ? 18000 : refill ? 18000 : Math.max(0, 2472 - Math.floor(t / 1000));
       setSt({ v, refill, secs, fresh: done || refill });
-      setTip(t > 2200 && t < 4400);
       if (!done) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -61,7 +58,7 @@ export default function HeroCard({ root }: { root: HTMLElement }) {
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        if (self.progress > 0 && mode === "auto") { mode = "scrub"; cancelAnimationFrame(raf); setTip(false); }
+        if (self.progress > 0 && mode === "auto") { mode = "scrub"; cancelAnimationFrame(raf); }
         if (mode !== "scrub") return;
         const { v, refill } = scrub(self.progress);
         setSt({ v, refill, secs: Math.round(v * 180), fresh: self.progress > 0.74 });
@@ -97,7 +94,6 @@ export default function HeroCard({ root }: { root: HTMLElement }) {
             <div><div className="bl1">% left</div><div className="bl2">{fresh ? "new window, resets 2:41p" : fmt(secs)}</div></div>
           </div>
           <div className="cellwrap">
-            <div ref={tipRef} className={"tip" + (tip ? " on" : "")}><span>fri 2:00p &middot; 40% left</span></div>
             <div className="cells">{cells.map((c, i) => <i key={i} className={c} />)}</div>
           </div>
         </div>

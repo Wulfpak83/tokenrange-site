@@ -1,5 +1,4 @@
 import { useState } from "react";
-import SpotlightCard from "@/components/SpotlightCard";
 import { THEMES, LOGO } from "@/lib/data";
 import { reduced } from "@/lib/reduced";
 
@@ -28,13 +27,12 @@ export default function Themes() {
       <div>
         <div className="swatches" role="radiogroup" aria-label="Try a theme">
           {THEMES.map((s, k) => (
-            <SpotlightCard key={s.id} theme="light" intensity={0.1} borderGlow={0.35} spotlightSize={150} softness={0.9} flare={false} ambient={false}
-              className={"swcard" + (k === i ? " on" : "")} style={{ padding: 0, borderRadius: 18 }}>
+            <div key={s.id} className={"swcard" + (k === i ? " on" : "")}>
               <button id={"sw-" + s.id} className="sw" role="radio" aria-checked={k === i} tabIndex={k === i ? 0 : -1} type="button" onClick={() => setI(k)} onKeyDown={(e) => key(e, k)}>
                 <b style={{ background: s.bg }}><i style={{ background: s.hero }} /><i style={{ background: s.sa }} /></b>
                 {s.id}
               </button>
-            </SpotlightCard>
+            </div>
           ))}
         </div>
         <div className={"tp" + (reduced ? " nt" : "")} aria-hidden="true" style={style}>
