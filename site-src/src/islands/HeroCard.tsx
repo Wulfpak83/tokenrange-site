@@ -90,7 +90,7 @@ export default function HeroCard({ root }: { root: HTMLElement }) {
           <div className="hh"><i className="lg" style={{ ["--src" as string]: `url(${LOGO("claude")})` }} />Claude</div>
           <div className="sub">MAX &middot; 5-HOUR WINDOW &middot; LIVE</div>
           <div className="bigrow">
-            <div className="bn"><Counter value={Math.round(v)} fontSize="inherit" fontWeight={200} intro={false} duration={0.32} motionBlur={false} /></div>
+            <div className="bn"><Counter value={Math.round(v)} fontSize="inherit" fontWeight={200} intro={false} duration={0.18} motionBlur={false} fade={0} /></div>
             <div><div className="bl1">% left</div><div className="bl2">{fresh ? "new window, resets 2:41p" : fmt(secs)}</div></div>
           </div>
           <div className="cellwrap">

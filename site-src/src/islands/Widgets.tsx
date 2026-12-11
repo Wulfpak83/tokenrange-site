@@ -64,9 +64,11 @@ export default function Widgets() {
                     showTooltip={false}
                   />
                 </motion.div>
+                <div className="arow">
                 {APPS.map(([n, c]) => (
                   <motion.span key={n} layout transition={spring} className="app"><i><b style={{ background: c, ["--src" as string]: `url(/assets/logos/${n}.svg)` }} /></i></motion.span>
                 ))}
+                </div>
               </div>
             </LayoutGroup>
           </div>
